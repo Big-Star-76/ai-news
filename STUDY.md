@@ -160,7 +160,31 @@ Clerk가 없으면 회원가입 화면, 비밀번호 암호화 저장, 로그인
 
 주의: 예전 자료는 `proxy.ts`(또는 `middleware.ts`)에서 `createRouteMatcher`로 막기도 합니다. 지금 버전에서는 폐기 예정인 방식입니다.
 
-### 15. 다음에 할 일
+### 15. GitHub 연결과 푸시 (직접 실행)
+저장소: https://github.com/Big-Star-76/ai-news
+
+```bash
+git remote add origin <저장소주소>   # 원격 저장소를 origin이라는 별명으로 연결
+git remote -v                        # 연결 확인
+git fetch origin                     # 원격 이력을 받아 오기만 함
+git switch main
+git merge origin/main --allow-unrelated-histories -X ours -m "GitHub README 병합"
+git push -u origin main              # -u: 다음부터 git push만 입력
+git push -u origin auth
+git switch auth
+```
+
+겪은 오류
+- `'origin' does not appear to be a git repository`: 별명을 `grigin`으로 잘못 입력. `git remote rename grigin origin`으로 해결
+- `rejected (fetch first)`: GitHub에 README 커밋이 먼저 있었음. `--force`를 쓰지 않고 `fetch` 후 `merge`로 해결
+- `unrecognized argument: --online`: 올바른 옵션은 `--oneline`
+
+알게 된 것
+- 새 저장소를 만들 때 README를 추가하지 않으면 첫 푸시가 거절되지 않습니다.
+- `-X ours`는 내용이 겹칠 때 내 쪽 것을 남깁니다.
+- 브랜치를 바꾸면 파일도 그 브랜치의 내용으로 바뀝니다.
+
+### 16. 다음에 할 일
 - [x] Clerk 개발용 키를 `.env.local`에 넣기
 - [x] `auth` 브랜치에서 로그인 화면과 첫 화면 보호 구현
 - [x] 첫 테스트 사용자로 가입해 로그인 확인 (오른쪽 위 프로필 아이콘)
