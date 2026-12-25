@@ -24,7 +24,7 @@ ai-news-collector/
   .env.example
   drizzle.config.ts
   src/
-    proxy.ts                  # Clerk 로그인 보호
+    proxy.ts                  # Clerk 로그인 정보 읽기 (차단은 각 페이지의 auth.protect())
     app/
       layout.tsx
       page.tsx                # 카드 목록, 가져오기, 필터
