@@ -184,7 +184,35 @@ git switch auth
 - `-X ours`는 내용이 겹칠 때 내 쪽 것을 남깁니다.
 - 브랜치를 바꾸면 파일도 그 브랜치의 내용으로 바뀝니다.
 
-### 16. 다음에 할 일
+### 16. 환경 변수와 비밀 키
+- `.env.local`의 Clerk 키는 `clerk init`이 로그인한 계정의 권한으로 받아 와 자동으로 넣었습니다.
+- `.gitignore`의 `.env*` 때문에 GitHub에 올라가지 않습니다. 확인: `git check-ignore -v .env.local`
+- 서버에는 키를 따로 넣습니다. EC2는 파일이나 AWS Parameter Store, Vercel은 Environment Variables 화면을 씁니다.
+- `NEXT_PUBLIC_` 값은 빌드할 때 코드에 들어가므로, 바꾸면 다시 빌드합니다.
+- 비밀 키가 한 번이라도 커밋되었다면 새로 발급합니다.
+
+### 17. 서버 이해하기
+서버는 기계가 아니라 **포트에서 요청을 기다리는 프로그램**입니다. Next.js에는 웹 서버가 들어 있습니다.
+
+```
+물리 서버(또는 Mac, EC2) → 운영체제 → (선택) Docker → Node.js → Next.js 서버 → 우리 코드
+```
+
+- 켜기: `npm run dev` / 끄기: 그 터미널에서 `Control+C`
+- 어디서 켰는지 모를 때: `lsof -i :3000`으로 PID 확인 후 `kill <PID>`
+- 데몬과의 차이: `npm run dev`는 터미널에 붙어 실행됩니다. EC2에서는 `npm run start`를 systemd나 pm2로 데몬처럼 돌립니다.
+- `localhost`는 내 컴퓨터 자신입니다. 지금 구성은 연습용이고, 배포하면 실행 위치와 설정이 바뀝니다.
+
+### 18. 배포 때의 앞단 구성
+```
+사용자 → DNS → Nginx 또는 ALB (80, 443 / SSL / 도메인 분기) → Next.js (3000)
+```
+- Nginx 없이도 Next.js는 응답하지만, 직접 운영할 때는 앞에 리버스 프록시를 두는 것이 권장됩니다.
+- `aaa.test.com`, `bbb.test.com` 분기는 DNS 등록과 Nginx의 `server_name` 설정으로 합니다.
+- SSL은 설정해야 적용됩니다(`certbot` 등). Vercel은 도메인을 연결하면 자동 적용합니다.
+- 와일드카드(`*.test.com`)는 와일드카드 인증서가 필요합니다.
+
+### 19. 다음에 할 일
 - [x] Clerk 개발용 키를 `.env.local`에 넣기
 - [x] `auth` 브랜치에서 로그인 화면과 첫 화면 보호 구현
 - [x] 첫 테스트 사용자로 가입해 로그인 확인 (오른쪽 위 프로필 아이콘)
