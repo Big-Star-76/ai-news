@@ -84,7 +84,58 @@ npm run lint    # 코드 검사
 
 ### 9. 다음에 할 일
 - [ ] Clerk 가입 후 개발용 키 준비, 로그인 연결
-- [ ] Neon 데이터베이스 생성, 접속 주소 준비
+- [x] Neon 데이터베이스 생성, 접속 주소 준비 (2일차)
 - [ ] Notion 연결 방식 결정 (사용자별 또는 본인 계정 하나)
 - [ ] Claude API 크레딧 보유 여부 확인
 - [ ] Next.js의 Cache Components 설정이 로그인 연결과 맞는지 확인
+
+## 2일차 (2026-12-26)
+
+### 오늘의 목표
+Neon 데이터베이스를 앱에 연결하기.
+
+### 1. 작업 브랜치
+`git switch -c database`로 `database` 브랜치를 만들어 작업했습니다.
+
+### 2. Neon 설정
+```bash
+npm i -g neon@latest   # Neon CLI 전역 설치 (-g: 컴퓨터 전체에서 사용)
+neon init -y --org-id <조직 ID> --project-id <프로젝트 ID> --branch production --services postgres
+                       # 폴더를 Neon 프로젝트에 연결 (-y: 질문에 자동 동의)
+neon deploy            # neon.ts에 선언한 서비스를 반영하고 환경 변수를 내려받음
+```
+- `neon.ts`: 사용할 Neon 서비스 선언 (지금은 Postgres만)
+- `.neon`: 연결한 프로젝트 정보 (git 제외)
+- `.env.local`: `DATABASE_URL`(앱용, 풀링), `DATABASE_URL_UNPOOLED`(마이그레이션용, 직접)
+
+### 3. 앱 연결
+- `src/db/index.ts`: `pg` 풀과 Drizzle 클라이언트
+- `drizzle.config.ts`: `drizzle-kit`(마이그레이션 도구) 설정. 직접 접속(`DATABASE_URL_UNPOOLED`) 사용
+- `src/app/api/health/db/route.ts`: 임시 테이블에 쓰고 읽어 연결을 확인
+- 확인: `npm run dev` 실행 후 http://localhost:3000/api/health/db 에서 `{"ok":true}`
+
+### 4. 배운 개념
+- **연결 풀:** DB 연결을 미리 만들어 두고 재사용하는 방식
+- **드라이버 선택:** 배포할 곳에 따라 다릅니다. Vercel Fluid에서는 Neon 문서가 `pg`를 권장해 `neon-http` 계획을 바꿨습니다.
+
+### 5. 데이터베이스 스키마
+이름 규칙: 직접 만드는 것은 `u_`로 시작합니다. 대문자(`U_`)는 SQL에서 큰따옴표가 필요해 소문자로 정했습니다.
+
+| 테이블 | 내용 |
+|---|---|
+| `u_categories` | 카테고리 이름과 분류 기준 |
+| `u_articles` | 수집한 기사 |
+| `u_notion_connections` | Notion 연결 정보 |
+| `u_notion_saves` | Notion 저장 이력 |
+
+```bash
+neon checkout u_dev --create   # 개발용 브랜치를 만들고 전환
+npx drizzle-kit generate       # schema.ts를 보고 drizzle/에 SQL 파일 생성
+npx drizzle-kit migrate        # 아직 적용하지 않은 SQL을 DB에 실행
+```
+
+- **스키마:** 테이블과 컬럼의 구조를 정한 것
+- **마이그레이션:** 스키마 변경을 SQL 파일로 남기고 순서대로 적용하는 것
+- **외래 키:** 다른 테이블의 행을 가리키며, 없는 행이나 남의 행은 연결할 수 없게 함
+- 바탕화면이 iCloud와 동기화되면 `.next/`에 `파일 2.ts` 같은 복사본이 생겨 타입 검사가 실패할 수 있습니다. `.next/`는 지워도 다시 만들어집니다.
+

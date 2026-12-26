@@ -1,0 +1,392 @@
+{
+  "id": "94656466-1743-4184-bebf-58c9248d8ded",
+  "prevId": "333d9a8a-93f1-42a5-8104-aafaa152d64d",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.u_articles": {
+      "name": "u_articles",
+      "schema": "",
+      "columns": {
+        "u_id": {
+          "name": "u_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "u_user_id": {
+          "name": "u_user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "u_created_at": {
+          "name": "u_created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "u_url": {
+          "name": "u_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "u_original_title": {
+          "name": "u_original_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "u_excerpt": {
+          "name": "u_excerpt",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "u_author": {
+          "name": "u_author",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "u_korean_title": {
+          "name": "u_korean_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "u_summary": {
+          "name": "u_summary",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "u_source": {
+          "name": "u_source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "u_published_at": {
+          "name": "u_published_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "u_category_id": {
+          "name": "u_category_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "u_status": {
+          "name": "u_status",
+          "type": "u_article_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'pending'"
+        }
+      },
+      "indexes": {
+        "u_articles_user_published_index": {
+          "name": "u_articles_user_published_index",
+          "columns": [
+            {
+              "expression": "u_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "u_published_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "u_articles_category_index": {
+          "name": "u_articles_category_index",
+          "columns": [
+            {
+              "expression": "u_category_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "u_user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "u_articles_category_fk": {
+          "name": "u_articles_category_fk",
+          "tableFrom": "u_articles",
+          "tableTo": "u_categories",
+          "columnsFrom": [
+            "u_category_id",
+            "u_user_id"
+          ],
+          "columnsTo": [
+            "u_id",
+            "u_user_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "u_articles_user_url_unique": {
+          "name": "u_articles_user_url_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "u_user_id",
+            "u_url"
+          ]
+        },
+        "u_articles_id_user_unique": {
+          "name": "u_articles_id_user_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "u_id",
+            "u_user_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.u_categories": {
+      "name": "u_categories",
+      "schema": "",
+      "columns": {
+        "u_id": {
+          "name": "u_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "u_user_id": {
+          "name": "u_user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "u_created_at": {
+          "name": "u_created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "u_name": {
+          "name": "u_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "u_description": {
+          "name": "u_description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "u_deletable": {
+          "name": "u_deletable",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "u_categories_user_name_unique": {
+          "name": "u_categories_user_name_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "u_user_id",
+            "u_name"
+          ]
+        },
+        "u_categories_id_user_unique": {
+          "name": "u_categories_id_user_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "u_id",
+            "u_user_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.u_notion_connections": {
+      "name": "u_notion_connections",
+      "schema": "",
+      "columns": {
+        "u_id": {
+          "name": "u_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "u_user_id": {
+          "name": "u_user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "u_created_at": {
+          "name": "u_created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "u_encrypted_token": {
+          "name": "u_encrypted_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "u_database_id": {
+          "name": "u_database_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "u_notion_connections_user_unique": {
+          "name": "u_notion_connections_user_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "u_user_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.u_notion_saves": {
+      "name": "u_notion_saves",
+      "schema": "",
+      "columns": {
+        "u_id": {
+          "name": "u_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "u_user_id": {
+          "name": "u_user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "u_created_at": {
+          "name": "u_created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "u_article_id": {
+          "name": "u_article_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "u_page_url": {
+          "name": "u_page_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "u_notion_saves_article_fk": {
+          "name": "u_notion_saves_article_fk",
+          "tableFrom": "u_notion_saves",
+          "tableTo": "u_articles",
+          "columnsFrom": [
+            "u_article_id",
+            "u_user_id"
+          ],
+          "columnsTo": [
+            "u_id",
+            "u_user_id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "u_notion_saves_article_unique": {
+          "name": "u_notion_saves_article_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "u_article_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.u_article_status": {
+      "name": "u_article_status",
+      "schema": "public",
+      "values": [
+        "pending",
+        "done",
+        "failed"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

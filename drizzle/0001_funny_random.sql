@@ -1,0 +1,1 @@
+ALTER TABLE "u_articles" ADD COLUMN "u_author" text;

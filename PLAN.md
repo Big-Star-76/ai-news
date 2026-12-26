@@ -7,7 +7,7 @@ Next.js 16.5.3 설치와 실행 확인까지 끝났고, 앱 코드는 아직 없
 ## 기술스택
 - Next.js App Router, TypeScript, Tailwind CSS
 - 로그인: Clerk (`@clerk/nextjs`)
-- DB: Neon, Drizzle ORM (`drizzle-orm/neon-http`), drizzle-kit
+- DB: Neon, Drizzle ORM (`drizzle-orm/node-postgres` + `pg`, Vercel Fluid용 `attachDatabasePool`), drizzle-kit
 - RSS: `rss-parser`
 - Claude: `@anthropic-ai/sdk`, `claude-haiku-5-5`, 구조화 출력(`zod`)
 - Notion: `@modelcontextprotocol/sdk`로 `mcp.notion.com`에 연결
@@ -53,10 +53,10 @@ ai-news-collector/
 - 저장: Notion 연결 확인 → MCP로 페이지 생성 → `notion_saves`에 기록
 
 ## 데이터
-- `categories`: 사용자, 이름, 설명, 삭제 가능 여부
-- `articles`: 사용자, URL(사용자별 고유), 원제목, 발췌, 한국어 제목, 요약, 출처, 발행일, 카테고리, 처리 상태
-- `notion_connections`: 사용자, 암호화한 토큰, 저장할 데이터베이스
-- `notion_saves`: 사용자, 기사(중복 불가), Notion 페이지 주소
+- `u_categories`: 사용자, 이름, 설명, 삭제 가능 여부
+- `u_articles`: 사용자, URL(사용자별 고유), 원제목, 작성자, 발췌, 한국어 제목, 요약, 출처, 발행일, 카테고리, 처리 상태
+- `u_notion_connections`: 사용자, 암호화한 토큰, 저장할 데이터베이스
+- `u_notion_saves`: 사용자, 기사(중복 불가), Notion 페이지 주소
 
 ## 보안
 - 모든 서버 액션과 API에서 로그인 사용자를 확인하고 본인 데이터만 조회
