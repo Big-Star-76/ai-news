@@ -12,6 +12,7 @@
 
 - 학습 프로젝트입니다. 사용자가 요청하기 전까지 앱 코드를 작성하지 않습니다.
 - 답변과 프로젝트 문서는 한국어로 작성합니다.
+- 화면(UI)을 만들거나 고칠 때는 먼저 `ui.md`를 읽고 따릅니다.
 - 진행한 내용은 `STUDY.md`에 날짜별 `## N일차` 제목 아래 기록합니다.
 - 비용이 드는 것은 먼저 확인받지 않고 추가하지 않습니다.
 
@@ -28,7 +29,7 @@ npx next typegen && npx tsc --noEmit # 타입 검사만 실행
 
 ## 현재 상태
 
-화면은 아직 `create-next-app` 기본 코드(`src/app/`)이고, Neon 연결(`src/db/`, 확인용 `/api/health/db`)과 테이블 4개(`src/db/schema.ts`)를 추가했습니다. 테이블은 Neon의 `u_dev` 브랜치에만 적용했고 `production`은 비어 있습니다. 만들 앱은 `PRD.md`(요구사항과 주의사항)와 `PLAN.md`(계획한 구조와 개발 순서)에 정리되어 있고, 문서에 적힌 라이브러리 중 Drizzle ORM과 drizzle-kit만 설치했습니다(설정은 `drizzle.config.ts`). 요구사항이 바뀌면 두 문서를 함께 수정합니다.
+`/`는 아직 `create-next-app` 기본 화면이고, `/dashboard`는 로그인한 사용자의 기사를 카드로 보여줍니다(Clerk, 비로그인은 `/sign-in`으로 이동). 보호는 `src/proxy.ts`가 아니라 페이지에서 `await auth.protect()`로 합니다. Neon 연결(`src/db/`, 확인용 `/api/health/db`)과 테이블 4개(`src/db/schema.ts`)를 추가했습니다. 테이블은 Neon의 `u_dev` 브랜치에만 적용했고 `production`은 비어 있습니다. 만들 앱은 `PRD.md`(요구사항과 주의사항)와 `PLAN.md`(계획한 구조와 개발 순서)에 정리되어 있고, 문서에 적힌 라이브러리 중 Clerk, Drizzle ORM, drizzle-kit만 설치했습니다(설정은 `drizzle.config.ts`). 요구사항이 바뀌면 두 문서를 함께 수정합니다.
 
 ## 계획한 아키텍처
 

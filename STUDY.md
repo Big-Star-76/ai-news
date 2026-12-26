@@ -139,3 +139,15 @@ npx drizzle-kit migrate        # 아직 적용하지 않은 SQL을 DB에 실행
 - **외래 키:** 다른 테이블의 행을 가리키며, 없는 행이나 남의 행은 연결할 수 없게 함
 - 바탕화면이 iCloud와 동기화되면 `.next/`에 `파일 2.ts` 같은 복사본이 생겨 타입 검사가 실패할 수 있습니다. `.next/`는 지워도 다시 만들어집니다.
 
+### 6. 대시보드 화면
+- `/dashboard`: `u_articles`와 `u_categories`를 함께 조회해 최신순 카드로 표시
+- `src/db/queries.ts`(조회), `src/components/`(카드, 카테고리 필터), `ui.md`(디자인 기준)
+- 확인: `npm run dev` 실행 후 http://localhost:3000/dashboard
+- **서버 컴포넌트:** 서버에서 DB를 읽고 화면을 만들어 보내는 컴포넌트
+- **Suspense:** 데이터를 읽는 동안 임시 화면을 먼저 보여주는 기능
+
+### 7. 대시보드에 로그인 연결
+- `auth` 브랜치의 `src/proxy.ts`, 로그인·회원가입 화면을 가져왔습니다.
+- `/dashboard`에서 `await auth.protect()`로 비로그인 사용자를 로그인 화면으로 보냅니다.
+- 로그인한 사용자 ID로만 기사를 조회합니다. 예제 데이터(`u_sample_user`)는 보이지 않습니다.
+
